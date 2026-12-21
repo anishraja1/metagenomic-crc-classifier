@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System and editor files
+.DS_Store
+.vscode/
+
+# Credentials
+.env
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Raw sequencing data and intermediate files
+*.fastq
+*.fastq.gz
+*.fastq.bz2
+*.sra
+mapping_*.bz2
+
+# Pipeline output directories
+files/yachida_results/
+files/zeller_results/
+
+# Archives
+*.tar.gz
+*.zip
+
+# Processing logs and working documents
+*.log
+documents/
