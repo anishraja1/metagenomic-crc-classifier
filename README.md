@@ -6,6 +6,13 @@ This project investigates whether the relative abundances of microbial species i
 
 The entire workflow from processing raw shotgun metagenomic sequencing data to developing and evaluating the machine learning model is covered. A Streamlit application was also created to allow users to classify their own samples, view the model's performance, and see which microbial species were the most important for classification. The processed taxonomic profiles and trained model are included in this repository, so users can reproduce the machine learning analyses performed in this project or run the application without having to process the raw sequencing data again.
 
+## Model Performance
+| Evaluation | ROC-AUC | 95% CI |
+| --- | --- | --- |
+| Cross-Validation | 0.6974 | 0.6526-0.7422 |
+| Independent Validation | 0.7481 | 0.6507-0.8370 |
+
+The model performed similarly across both cohorts. Although the ROC-AUC was higher on the independent validation dataset, the overlapping confidence intervals suggest that the difference may be due to chance.
 
 ## Project Structure
 ```
@@ -407,9 +414,9 @@ find files/profiles/zeller/ -name profile_13m.txt | wc -l
 ```
 
 ### Step 5: Model Training and Evaluation
-Activate the local Conda environment and open `ml/model_evaluation.ipynb`. This notebook covers feature matrix construction, hyperparameter tuning, comparison with scikit-learn, cross-validation, independent-validation, and permutation feature importance. It also contains the code used to export the trained model and feature list.
+Activate the local Conda environment and open `ml/model_evaluation.ipynb`. This notebook covers feature matrix construction, hyperparameter tuning, comparison with scikit-learn, cross-validation, independent-validation, ROC-AUC confidence interval estimation, and permutation feature importance. It also contains the code used to export the trained model and feature list.
 
-It is important to note that some experiments are computationally expensive. The permutation importance analysis took approximately 2 hours in this project. The trained model and feature importance results are already provided in `ml/`.
+The permutation importance analysis takes approximately 27 seconds on the independent validation dataset. The trained model and feature importance results are already provided in `ml/`.
 
 ## References
 

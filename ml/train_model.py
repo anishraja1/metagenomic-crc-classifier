@@ -2,6 +2,7 @@ from decision_tree import *
 
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import roc_auc_score
 import numpy as np
 
 from typing import Callable
@@ -91,7 +92,22 @@ def evaluation_metrics(actual: list[float], predictions: list[float]) -> dict[st
         elif value1 == 0.0 and value2 == 0.0:
             metrics["tn"] += 1
     return metrics
-    
+
+def bootstrap_auc_ci(actual: list[float], scores: list[float], n_bootstrap: int = 10000) -> np.ndarray:
+    actual: np.ndarray = np.asarray(actual)
+    scores: np.ndarray = np.asarray(scores)
+    rng: np.random.Generator = np.random.default_rng(496)
+    healthy = np.where(actual == 0)[0]
+    crc = np.where(actual == 1)[0]
+    aucs: list[float] = []
+    for _ in range(n_bootstrap):
+        indices = np.concatenate([
+            rng.choice(healthy, len(healthy), replace=True),
+            rng.choice(crc, len(crc), replace=True)
+        ])
+        aucs.append(roc_auc_score(actual[indices], scores[indices]))
+    return np.percentile(aucs, [2.5, 97.5])
+
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # Scikit-learn implementations for comparison with the custom models
 def train_sklearn_tree(training_data):

@@ -86,7 +86,7 @@ def id3(data: list[list[float]], feature_indices: list[int], min_samples_leaf: i
         candidate_features = random.sample(feature_indices, num_features)
     else:
         candidate_features = feature_indices
-    best_feature, threshold = pick_best_attribute(data, candidate_features)
+    best_feature, threshold = pick_best_attribute(data, candidate_features, min_samples_leaf)
     if threshold is None:
         return majority_label(data)
     node: Node = create_node(best_feature, threshold)
@@ -98,7 +98,6 @@ def id3(data: list[list[float]], feature_indices: list[int], min_samples_leaf: i
 
 def classify(tree: Node, observations: list[list[float]]) -> list[float]:
     classifications: list[float] = []
-    observations = deepcopy(observations)
     for observation in observations:
         current_node: Node = tree
         while current_node != 0 and current_node != 1:
